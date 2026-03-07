@@ -1,48 +1,48 @@
-1. What is the difference between getElementById, getElementsByClassName, and querySelector / querySelectorAll?
+# 1. What is the difference between getElementById, getElementsByClassName, and querySelector / querySelectorAll?
 Answer: 
-# getElementById()
+getElementById()
 getElementById() is used to select one element by its ID.
 - ID must be unique in a webpage.
 - It returns only one element.
 
-# getElementsByClassName()
+getElementsByClassName()
 getElementsByClassName() selects all elements with the same class name.
 - Many elements can have the same class.
 - It returns an HTMLCollection (array-like list).
 
-# querySelector()
+querySelector()
 querySelector() selects the first element that matches a CSS selector.
 - You can use id, class, tag, or any CSS selector.
 
-# querySelectorAll()
+querySelectorAll()
 querySelectorAll() selects all elements that match a CSS selector.
 
 <!-- ************************************************************** -->
 
-2. How do you create and insert a new element into the DOM?
+# 2. How do you create and insert a new element into the DOM?
 Answer:
-# Create a New Element
+Create a New Element:
 Use document.createElement() to create an element.
 const newElement = document.createElement("p");
 This creates a new <p> element.
 
-# Add Content to the Element
+Add Content to the Element:
 You can add text using textContent or innerText.
 newElement.textContent = "This is a new paragraph";
 
-# Insert the Element into the DOM
+Insert the Element into the DOM
 document.body.appendChild(newElement);
 Now the paragraph will appear on the webpage.
 
 <!-- *************************************************************** -->
 
-3. What is Event Bubbling? And how does it work?
+# 3. What is Event Bubbling? And how does it work?
 Answer:
 Event Bubbling is a type of event propagation in the DOM where an event starts at the most specific element (the target) and then bubbles up to its parent elements, all the way to the <html> element.
 
 Think of it like water bubbling up from a small container to bigger containers above it.
 
-# How It Works
+How It Works-
 HTML:
 <div id="parent">
   <button id="child">Click Me</button>
@@ -70,7 +70,7 @@ Parent clicked
 
 <!-- *************************************************************** -->
 
-4. What is Event Delegation in JavaScript? Why is it useful?
+# 4. What is Event Delegation in JavaScript? Why is it useful?
 Answer:
 Event Delegation is a technique in JavaScript where you attach a single event listener to a parent element instead of adding listeners to multiple child elements.
 - The parent “listens” for events that bubble up from its children.
@@ -87,12 +87,12 @@ Cleaner Code
 
 <!-- ****************************************************************** -->
 
-5. What is the difference between preventDefault() and stopPropagation() methods?
+# 5. What is the difference between preventDefault() and stopPropagation() methods?
 Answer:
-# preventDefault()
+preventDefault()
 - Purpose: Stops the default browser behavior of an element.
 - It does NOT stop the event from bubbling.
 
-# stopPropagation()
+stopPropagation()
 - Purpose: Stops the event from bubbling up (or capturing down) the DOM.
 - It does NOT stop the default browser action.
