@@ -51,7 +51,7 @@ Think of it like water bubbling up from a small container to bigger containers a
 
 **Add event listeners:**
 `const parent = document.getElementById("parent");`
-`const child = document.getElementById("child");``
+`const child = document.getElementById("child");`
 
 `parent.addEventListener("click", () => {`
   `console.log("Parent clicked");`
