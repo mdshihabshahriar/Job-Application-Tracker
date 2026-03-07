@@ -25,22 +25,22 @@
 </head>
 <body class=" bg-[#F8FAFC]">
     <header>
-        <section class="max-w-6xl mx-auto pt-14">
+        <section class="max-w-6xl mx-auto pt-14 w-11/12">
             <div>
                 <h1 class="text-[#002C5C] text-3xl font-bold">Job Application Tracker</h1>
             </div>
             <div class="grid grid-cols-3 pt-5 gap-3">
                 <div class="flex-col bg-white space-y-2 py-4 rounded-md shadow-md">
                     <h4 class="text-[#323B49] text-[14px] font-medium ml-5">Total</h4>
-                    <p class="text-[#002C5C] text-2xl font-bold ml-5">8</p>
+                    <p id="stat-total" class="text-[#002C5C] text-2xl font-bold ml-5">0</p>
                 </div>
                 <div class="flex-col bg-white space-y-2 py-4 rounded-md shadow-md">
                     <h4 class="text-[#323B49] text-[14px] font-medium ml-5">Interview</h4>
-                    <p class="text-success text-2xl font-bold ml-5">0</p>
+                    <p id="stat-interview" class="text-success text-2xl font-bold ml-5">0</p>
                 </div>
                 <div class="flex-col bg-white space-y-2 py-4 rounded-md shadow-md">
                     <h4 class="text-[#323B49] text-[14px] font-medium ml-5">Rejected</h4>
-                    <p class="text-error text-2xl font-bold ml-5">0</p>
+                    <p id="stat-reject" class="text-error text-2xl font-bold ml-5">0</p>
                 </div>
             </div>
             <div class="pt-7">
@@ -50,134 +50,148 @@
     </header>
 
     <main>
-        <section class="max-w-6xl mx-auto pt-8">
+        <section class="max-w-6xl mx-auto pt-8 w-11/12">
             <div class="flex justify-between">
                 <h3 class="font-semibold text-2xl text-[#002C5C]">Available Jobs</h3>
-                <p class="font-medium text-[16px] text-[#64748B]">8 jobs</p>
+                <p id="available" class="font-medium text-[16px] text-[#64748B]">0 jobs</p>
             </div>
-            <div class="pt-6">
-                <button class="btn btn-info font-semibold text-[#F1F2F4]">All</button>
-                <button class="btn btn-info font-semibold text-[#F1F2F4]">Interview</button>
-                <button class="btn btn-info font-semibold text-[#F1F2F4]">Rejected</button>
+            <div class="pt-6 space-x-2">
+                <button id="tab-all" onclick="switchTab('all')" class="btn bg-white  font-semibold">All</button>
+                <button id="tab-interview" onclick="switchTab('interview')" class="btn bg-white font-semibold">Interview</button>
+                <button id="tab-rejected" onclick="switchTab('rejected')" class="btn bg-white font-semibold">Rejected</button>
             </div>
         </section>
 
-        <section class="max-w-6xl mx-auto pt-4">
-            <div class="space-y-4">
-                <div class="bg-white shadow-md rounded-md pl-6 pr-6">
+        <section id="jobs-container" class="max-w-6xl mx-auto pt-4 w-11/12">
+            <div id="all-container" class="hidden space-y-4">
+                <div class="job-card bg-white shadow-md rounded-md pl-6 pr-6">
                     <div class="flex justify-between pt-6">
                         <h4 class="font-semibold text-[16px] text-[#002C5C]">Mobile First Corp</h4>
-                        <button class="rounded-full border border-[#F1F2F4] p-2 cursor-pointer"><i class="fa-solid fa-trash-can" style="color: #64748b;"></i></button>
+                        <button class="delete rounded-full border border-[#F1F2F4] p-2 cursor-pointer"><i class="fa-solid fa-trash-can pointer-events-none" style="color: #64748b;"></i></button>
                     </div>
                     <h4 class="text-[16px] text-[#64748B] pt-1">React Native Developer</h4>
                     <p class="text-[14px] text-[#64748B] pt-5 pb-5">Remote • Full-time • $130,000 - $175,000</p>
-                    <button class="bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
+                    <button class="job-status bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
                     <p class="text-[14px] text-[#323B49] pt-2">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
                     <div class="pt-5 pb-6 flex gap-3">
-                        <button class="btn btn-outline btn-success">INTERVIEW</button>
-                        <button class="btn btn-outline btn-error">REJECTED</button>
+                        <button class="btn btn-outline btn-success interview">INTERVIEW</button>
+                        <button class="btn btn-outline btn-error rejected">REJECTED</button>
                     </div>
                 </div>
-                <div class="bg-white shadow-md rounded-md pl-6 pr-6">
+                <div class="job-card bg-white shadow-md rounded-md pl-6 pr-6">
                     <div class="flex justify-between pt-6">
                         <h4 class="font-semibold text-[16px] text-[#002C5C]">WebFlow Agency</h4>
-                        <button class="rounded-full border border-[#F1F2F4] p-2"><i class="fa-solid fa-trash-can" style="color: #64748b;"></i></button>
+                        <button class="delete rounded-full border border-[#F1F2F4] p-2 cursor-pointer"><i class="fa-solid fa-trash-can pointer-events-none" style="color: #64748b;"></i></button>
                     </div>
                     <h4 class="text-[16px] text-[#64748B] pt-1">Web Designer & Developer</h4>
                     <p class="text-[14px] text-[#64748B] pt-5 pb-5">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
-                    <button class="bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
+                    <button class="job-status bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
                     <p class="text-[14px] text-[#323B49] pt-2">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
                     <div class="pt-5 pb-6 flex gap-3">
-                        <button class="btn btn-outline btn-success">INTERVIEW</button>
-                        <button class="btn btn-outline btn-error">REJECTED</button>
+                        <button class="btn btn-outline btn-success interview">INTERVIEW</button>
+                        <button class="btn btn-outline btn-error rejected">REJECTED</button>
                     </div>
                 </div>
-                <div class="bg-white shadow-md rounded-md pl-6 pr-6">
+                <div class="job-card bg-white shadow-md rounded-md pl-6 pr-6">
                     <div class="flex justify-between pt-6">
                         <h4 class="font-semibold text-[16px] text-[#002C5C]">DataViz Solutions</h4>
-                        <button class="rounded-full border border-[#F1F2F4] p-2"><i class="fa-solid fa-trash-can" style="color: #64748b;"></i></button>
+                        <button class="delete rounded-full border border-[#F1F2F4] p-2 cursor-pointer"><i class="fa-solid fa-trash-can pointer-events-none" style="color: #64748b;"></i></button>
                     </div>
                     <h4 class="text-[16px] text-[#64748B] pt-1">Data Visualization Specialist</h4>
                     <p class="text-[14px] text-[#64748B] pt-5 pb-5">Boston, MA • Full-time • $125,000 - $165,000</p>
-                    <button class="bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
+                    <button class="job-status bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
                     <p class="text-[14px] text-[#323B49] pt-2">Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.</p>
                     <div class="pt-5 pb-6 flex gap-3">
-                        <button class="btn btn-outline btn-success">INTERVIEW</button>
-                        <button class="btn btn-outline btn-error">REJECTED</button>
+                        <button class="btn btn-outline btn-success interview">INTERVIEW</button>
+                        <button class="btn btn-outline btn-error rejected">REJECTED</button>
                     </div>
                 </div>
-                <div class="bg-white shadow-md rounded-md pl-6 pr-6">
+                <div class="job-card bg-white shadow-md rounded-md pl-6 pr-6">
                     <div class="flex justify-between pt-6">
                         <h4 class="font-semibold text-[16px] text-[#002C5C]">CloudFirst Inc</h4>
-                        <button class="rounded-full border border-[#F1F2F4] p-2"><i class="fa-solid fa-trash-can" style="color: #64748b;"></i></button>
+                        <button class="delete rounded-full border border-[#F1F2F4] p-2 cursor-pointer"><i class="fa-solid fa-trash-can pointer-events-none" style="color: #64748b;"></i></button>
                     </div>
                     <h4 class="text-[16px] text-[#64748B] pt-1">Backend Developer</h4>
                     <p class="text-[14px] text-[#64748B] pt-5 pb-5">Seattle, WA • Full-time • $140,000 - $190,000</p>
-                    <button class="bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
+                    <button class="job-status bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
                     <p class="text-[14px] text-[#323B49] pt-2">Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices and cloud infrastructure.</p>
                     <div class="pt-5 pb-6 flex gap-3">
-                        <button class="btn btn-outline btn-success">INTERVIEW</button>
-                        <button class="btn btn-outline btn-error">REJECTED</button>
+                        <button class="btn btn-outline btn-success interview">INTERVIEW</button>
+                        <button class="btn btn-outline btn-error rejected">REJECTED</button>
                     </div>
                 </div>
-                <div class="bg-white shadow-md rounded-md pl-6 pr-6">
+                <div class="job-card bg-white shadow-md rounded-md pl-6 pr-6">
                     <div class="flex justify-between pt-6">
                         <h4 class="font-semibold text-[16px] text-[#002C5C]">Innovation Labs</h4>
-                        <button class="rounded-full border border-[#F1F2F4] p-2"><i class="fa-solid fa-trash-can" style="color: #64748b;"></i></button>
+                        <button class="delete rounded-full border border-[#F1F2F4] p-2 cursor-pointer"><i class="fa-solid fa-trash-can pointer-events-none" style="color: #64748b;"></i></button>
                     </div>
                     <h4 class="text-[16px] text-[#64748B] pt-1">UI/UX Engineer</h4>
                     <p class="text-[14px] text-[#64748B] pt-5 pb-5">Austin, TX • Full-time • $110,000 - $150,000</p>
-                    <button class="bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
+                    <button class="job-status bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
                     <p class="text-[14px] text-[#323B49] pt-2">Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development expertise required.</p>
                     <div class="pt-5 pb-6 flex gap-3">
-                        <button class="btn btn-outline btn-success">INTERVIEW</button>
-                        <button class="btn btn-outline btn-error">REJECTED</button>
+                        <button class="btn btn-outline btn-success interview">INTERVIEW</button>
+                        <button class="btn btn-outline btn-error rejected">REJECTED</button>
                     </div>
                 </div>
-                <div class="bg-white shadow-md rounded-md pl-6 pr-6">
+                <div class="job-card bg-white shadow-md rounded-md pl-6 pr-6">
                     <div class="flex justify-between pt-6">
                         <h4 class="font-semibold text-[16px] text-[#002C5C]">MegaCorp Solutions</h4>
-                        <button class="rounded-full border border-[#F1F2F4] p-2"><i class="fa-solid fa-trash-can" style="color: #64748b;"></i></button>
+                        <button class="delete rounded-full border border-[#F1F2F4] p-2 cursor-pointer"><i class="fa-solid fa-trash-can pointer-events-none" style="color: #64748b;"></i></button>
                     </div>
                     <h4 class="text-[16px] text-[#64748B] pt-1">JavaScript Developer</h4>
                     <p class="text-[14px] text-[#64748B] pt-5 pb-5">New York, NY • Full-time • $130,000 - $170,000</p>
-                    <button class="bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
+                    <button class="job-status bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
                     <p class="text-[14px] text-[#323B49] pt-2">Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health insurance, and professional development opportunities.</p>
                     <div class="pt-5 pb-6 flex gap-3">
-                        <button class="btn btn-outline btn-success">INTERVIEW</button>
-                        <button class="btn btn-outline btn-error">REJECTED</button>
+                        <button class="btn btn-outline btn-success interview">INTERVIEW</button>
+                        <button class="btn btn-outline btn-error rejected">REJECTED</button>
                     </div>
                 </div>
-                <div class="bg-white shadow-md rounded-md pl-6 pr-6">
+                <div class="job-card bg-white shadow-md rounded-md pl-6 pr-6">
                     <div class="flex justify-between pt-6">
                         <h4 class="font-semibold text-[16px] text-[#002C5C]">StartupXYZ</h4>
-                        <button class="rounded-full border border-[#F1F2F4] p-2"><i class="fa-solid fa-trash-can" style="color: #64748b;"></i></button>
+                        <button class="delete rounded-full border border-[#F1F2F4] p-2 cursor-pointer"><i class="fa-solid fa-trash-can pointer-events-none" style="color: #64748b;"></i></button>
                     </div>
                     <h4 class="text-[16px] text-[#64748B] pt-1">Full Stack Engineer</h4>
                     <p class="text-[14px] text-[#64748B] pt-5 pb-5">Remote • Full-time • $120,000 - $160,000</p>
-                    <button class="bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
+                    <button class="job-status bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
                     <p class="text-[14px] text-[#323B49] pt-2">Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits and equity package included.</p>
                     <div class="pt-5 pb-6 flex gap-3">
-                        <button class="btn btn-outline btn-success">INTERVIEW</button>
-                        <button class="btn btn-outline btn-error">REJECTED</button>
+                        <button class="btn btn-outline btn-success interview">INTERVIEW</button>
+                        <button class="btn btn-outline btn-error rejected">REJECTED</button>
                     </div>
                 </div>
-                <div class="bg-white shadow-md rounded-md pl-6 pr-6">
+                <div class="job-card bg-white shadow-md rounded-md pl-6 pr-6">
                     <div class="flex justify-between pt-6">
                         <h4 class="font-semibold text-[16px] text-[#002C5C]">TechCorp Industries</h4>
-                        <button class="rounded-full border border-[#F1F2F4] p-2"><i class="fa-solid fa-trash-can" style="color: #64748b;"></i></button>
+                        <button class="delete rounded-full border border-[#F1F2F4] p-2 cursor-pointer"><i class="fa-solid fa-trash-can pointer-events-none" style="color: #64748b;"></i></button>
                     </div>
                     <h4 class="text-[16px] text-[#64748B] pt-1">Senior Frontend Developer</h4>
                     <p class="text-[14px] text-[#64748B] pt-5 pb-5">San Francisco, CA • Full-time • $130,000 - $175,000</p>
-                    <button class="bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
+                    <button class="job-status bg-[#EEF4FF] text-[14px] font-medium text-[#002C5C] p-2">NOT APPLIED</button>
                     <p class="text-[14px] text-[#323B49] pt-2">We are looking for an experienced Frontend Developer to build scalable web applications using React and TypeScript. You will work with a talented team on cutting-edge projects.</p>
                     <div class="pt-5 pb-6 flex gap-3">
-                        <button class="btn btn-outline btn-success">INTERVIEW</button>
-                        <button class="btn btn-outline btn-error">REJECTED</button>
+                        <button class="btn btn-outline btn-success interview">INTERVIEW</button>
+                        <button class="btn btn-outline btn-error rejected">REJECTED</button>
                     </div>
                 </div>
+                
+            </div>
+
+            <div id="interview-container" class="space-y-4"></div>
+
+            <div id="rejected-container" class="space-y-4"></div>
+
+            <div id="empty-state" class="hidden bg-white shadow-md rounded-md pl-6 pr-6 py-20 justify-center text-center">
+                    <div class="text-7xl">
+                        <img class="mx-auto" src="assets/jobs.png" alt="">
+                    </div>
+                    <p class="text-lg font-bold text-navy">No jobs available</p>
+                    <p class="text-sm text-slate-400">Check back soon for new job opportunities</p>
             </div>
         </section>
+
     </main>
 
     <script src="script/index.js"></script>
